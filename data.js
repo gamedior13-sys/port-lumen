@@ -199,3 +199,40 @@ const SKINS=[
 const ISLES=['Bến Phà','Phố Đèn Vàng','Khách sạn Tern','Chợ Sương','Đồn Gác','Mũi Hải Đăng'];
 const BOSS=[['Sương Câm','#7f9aa8','#c9dbe2','Nó nuốt tiếng nói của người mới đến.'],['Quạ Nuốt Lời','#3d3560','#8a7cc9','Bạn càng im lặng, nó càng lớn.'],['Gương Nói Dối','#2c7f7a','#9ff0e2','Nó lặp lại lỗi sai của bạn.'],['Bạch Tuộc Chợ Đêm','#a83a5b','#ff9fb6','Tám cánh tay bịt tám cái miệng.'],['Bóng Xám','#4a4f57','#aab3bf','Không ai nhớ nổi mặt nó.'],['Rồng Bão','#8a2be2','#ffd34d','Kẻ giữ mọi lời chưa kịp nói ở Port Lumen.']];
 const QUESTS=[['Hoàn thành 1 chặng','m',1],['Trả lời 20 câu','s',20],['Đạt chuỗi 6 câu đúng','c',6],['Nghe đúng 3 cặp âm','er',3],['Ôn lại 5 câu cũ','r',5]];
+/* ---------- micro-skills: từng kỹ năng nghe nhỏ. [câu đọc lên, câu có chỗ trống, đáp án đúng đứng đầu, câu viết đủ] ---------- */
+const MICRO=[
+{g:'từ lướt nhẹ',tip:'Các từ nhỏ như can, of, was, were thường đọc rất nhẹ và ngắn. Riêng “can’t” đọc mạnh, rõ nguyên âm.',s:[
+['I can help you tonight.','I ___ help you tonight.',['can',"can't",'could']],
+["I can't come to the party.",'I ___ come to the party.',["can't",'can','could']],
+["She's one of the best.","She's one ___ best.",['of the','in the','at the']],
+['There was a problem with the order.','There ___ problem with the order.',['was a','is a','was no']],
+['He gave it to her yesterday.','He gave it to ___ yesterday.',['her','him','them']],
+['We were at home all day.','We ___ at home all day.',['were','are',"weren't"]]]},
+{g:'nối âm',tip:'Phụ âm cuối dính vào nguyên âm đầu của từ sau: “pick it up” nghe như “pi-ki-tup”.',s:[
+['Can you pick it up?','Can you ___?',['pick it up','pick up','pick them up']],
+['Turn it off, please.','___, please.',['Turn it off','Turn it on','Turn them off']],
+['Check it out tomorrow.','___ tomorrow.',['Check it out','Check out','Check them out']],
+["I'd like a cup of tea.","I'd like ___ tea.",['a cup of','a pot of','some cups of']],
+['Look at it again.','___ again.',['Look at it','Look at that','Look at them']],
+['I need an egg for this.','I need ___ for this.',['an egg','a leg','eggs']]]},
+{g:'âm cuối',tip:'Nghe kỹ /t/, /d/, /s/, /z/ ở cuối từ. Chúng cho biết quá khứ, số nhiều hay ngôi thứ ba.',s:[
+['I worked late on Friday.','I ___ late on Friday.',['worked','work','walked']],
+['We watched the match together.','We ___ the match together.',['watched','watch','matched']],
+['They closed the shop at nine.','They ___ the shop at nine.',['closed','close','opened']],
+['My friends live nearby.','___ nearby.',['My friends live','My friend lives','My friend lived']],
+['He finished the report.','He ___ the report.',['finished','finishes','published']],
+['She needed two tickets.','She ___ two tickets.',['needed','needs','reads']]]},
+{g:'nói rút gọn',tip:'Khi nói nhanh: going to thành gonna, want to thành wanna, have got to thành gotta, let me thành lemme.',s:[
+["I'm gonna be late.","I'm ___ be late.",['going to','not going to','about to'],"I'm going to be late."],
+['Do you wanna eat something?','Do you ___ eat something?',['want to','have to','need to'],'Do you want to eat something?'],
+['I gotta go now.','I ___ go now.',['have got to','want to','can'],'I have got to go now.'],
+["I should've called you.",'I ___ called you.',['should have','could have','would have'],'I should have called you.'],
+["What're you doing later?",'___ doing later?',['What are you','What is he','Where are you'],'What are you doing later?'],
+['Lemme check the schedule.','___ check the schedule.',['Let me','Let them','Let us'],'Let me check the schedule.']]},
+{g:'số và giờ',tip:'Đuôi -teen kéo dài và nhấn ở cuối, đuôi -ty ngắn và nhấn ở đầu: fifTEEN, FIFty.',s:[
+['The meeting is in room fifteen.','The meeting is in room ___.',['15','50','16']],
+['It costs thirty dollars.','It costs ___ dollars.',['30','13','33']],
+['My flight leaves at six forty.','My flight leaves at ___.',['6:40','6:14','7:40']],
+['There are eighteen people.','There are ___ people.',['18','80','19']],
+['She lives at number seventy.','She lives at number ___.',['70','17','77']],
+['The train is at nine thirteen.','The train is at ___.',['9:13','9:30','5:13']]]}];
