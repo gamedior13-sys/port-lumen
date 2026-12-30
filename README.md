@@ -2,7 +2,11 @@
 
 App học nói tiếng Anh cho người Việt, chơi như game phiêu lưu. HTML, CSS và JavaScript thuần, không cần build.
 
-- `data.js`: truyện, mẫu câu, vật phẩm, giao diện, trùm
+- `data.js`: truyện, mẫu câu, giao diện, trùm
+- `items.js`: chỉ số, kỹ năng, bộ trang bị, thành tựu, phần thưởng
+- `world.js`: thế giới 3D, nhân vật, vật phẩm, trùm, rương (dựng hoàn toàn bằng code)
+- `fx.js`: hạt bay, pháo hoa, thẻ ánh kim
+- `items.webp`, `themes.webp`: ảnh thẻ chụp từ chính mô hình trong `world.js`
 - `app.js`: toàn bộ xử lý
 - `index.html`: khung trang và kiểu dáng
 - `sw.js`: mở nhanh và chạy khi mất mạng
@@ -21,6 +25,8 @@ Khi sửa app, tăng số `V` ở đầu `sw.js`.
 ## Thư viện
 
 `confetti.js` là [canvas-confetti](https://github.com/catdad/canvas-confetti) 1.9.4, giấy phép ISC, bản quyền Kiril Vatev.
+
+`three-lib.js` là [Three.js](https://github.com/mrdoob/three.js) 0.180.0 kèm EffectComposer, UnrealBloomPass, OutputPass và RoomEnvironment, giấy phép MIT (xem `three-LICENSE.txt`).
 
 ## Dữ liệu cấp độ
 
