@@ -17,3 +17,7 @@ Vào Của tôi, Tiến bộ và cài đặt, dán khóa Google Gemini hoặc Cl
 **Không bao giờ ghi khóa API vào repo này.**
 
 Khi sửa app, đổi số trong tên bộ nhớ đệm ở đầu `sw.js`.
+
+## Thư viện
+
+`confetti.js` là [canvas-confetti](https://github.com/catdad/canvas-confetti) 1.9.4, giấy phép ISC, bản quyền Kiril Vatev.
