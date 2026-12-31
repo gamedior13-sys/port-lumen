@@ -6,7 +6,7 @@ const P={star:'<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
 /* ---------- trạng thái ---------- */
-const KEY='portlumen1',fresh=()=>({at:0,done:{},cards:{},days:{},custom:[],fixes:0,ear:{ok:0,all:0},level:'A2',goal:4,rate:.9,aim:'',best:0,path:0,sh:0,ch:{w:1,g:0},inv:{},eq:{},skin:'dusk',lv:0,pity:0,wk:'',acc:[],weak:{},rl:{},ts:{},dp:null,dt:[],dai:1,noise:0,len:2,snd:1,up:{},ac:{},tw:{best:0},wb:null,ck:{n:0,d:''},kl:0,gfx:2,blur:1});
+const KEY='portlumen1',fresh=()=>({at:0,done:{},cards:{},days:{},custom:[],fixes:0,ear:{ok:0,all:0},level:'A2',goal:4,rate:.9,aim:'',best:0,path:0,sh:0,ch:{w:1,g:0},inv:{},eq:{},skin:'dusk',lv:0,pity:0,wk:'',acc:[],weak:{},rl:{},ts:{},dp:null,dt:[],dai:1,noise:0,len:2,snd:1,up:{},ac:{},tw:{best:0},wb:null,ck:{n:0,d:''},kl:0,gfx:2,gfxu:0,gv:0,blur:1});
 let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -476,7 +476,7 @@ function round(b){if(L.on)return;const X=L,s=[60,45,30][X.i],t0=Date.now();X.on=
  clearInterval(tick);tick=setInterval(()=>{const left=s-(Date.now()-t0)/1000;if(L!==X){clearInterval(tick);return}$('#clock').textContent=Math.max(0,Math.ceil(left));if(left<=0){clearInterval(tick);X.on=false;cur?.stop();setTimeout(()=>{if(L!==X)return;X.r.push(Math.round(norm(last).length/s*60));X.i++;spoke();lesson()},700)}},200)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)return go(b.dataset.go);if(b.dataset.a&&!b.disabled)A[b.dataset.a](b)});
 document.addEventListener('input',e=>{const t=e.target;if('d'in t.dataset)draft[t.id]=t.value;if(t.id==='find')$('#list').innerHTML=cards(t.value)});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='s-aim')S.aim=t.value;else if(t.id==='s-len')S.len=+t.value;else if(t.id==='s-blur')S.blur=+t.value;else if(t.id==='s-noise')S.noise=+t.value;else if(t.id==='s-dai')S.dai=+t.value;else if(t.id==='s-gfx'){S.gfx=+t.value;if(G3)G3.quality=S.gfx;else load3()}else if(t.id==='s-snd')S.snd=+t.value;else if(t.id==='s-level')S.level=t.value;else if(t.id==='s-goal')S.goal=+t.value;else if(t.id==='s-rate')S.rate=+t.value;else return;save();head()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='s-aim')S.aim=t.value;else if(t.id==='s-len')S.len=+t.value;else if(t.id==='s-blur')S.blur=+t.value;else if(t.id==='s-noise')S.noise=+t.value;else if(t.id==='s-dai')S.dai=+t.value;else if(t.id==='s-gfx'){S.gfx=+t.value;S.gfxu=1;if(G3)G3.quality=S.gfx;else load3()}else if(t.id==='s-snd')S.snd=+t.value;else if(t.id==='s-level')S.level=t.value;else if(t.id==='s-goal')S.goal=+t.value;else if(t.id==='s-rate')S.rate=+t.value;else return;save();head()});
 document.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'&&e.target.id==='ans')answer(e.target.value.trim());if(e.key==='Enter'&&e.target.id==='ask')A.ask();if(e.key==='Escape'&&L)close()});
 for(const e of['online','offline'])addEventListener(e,()=>{head();if(!L&&document.activeElement?.tagName!=='INPUT')render();else if(L&&!cur&&!draft.ans&&['mix','ep','boss'].includes(L.k)&&VI==null)lesson();dawn()});
 document.addEventListener('animationiteration',e=>{if(e.target.classList?.contains('dp'))e.target.style.left=3+Math.random()*58+'%'});
@@ -494,6 +494,8 @@ use('tts').then(x=>tts=x);use('sample').then(x=>{if(HOSTED)sample=x;if(L?.step==
 use('dictation').then(d=>{dict=d;dSt=d?'ok':'none';if(!d)return;if(L&&!cur&&!L.on&&!draft.ans&&!srOK)lesson();d.onPartial(({text})=>cur?.part?.(text));d.onFinal(({text})=>cur?.final?.(text));d.onState(({state,reason})=>cur?.state?.(state,reason))});
 Promise.all([use('db'),use('user')]).then(async([db,u])=>{if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/state');const off=ref.onSnapshot(s=>{if(ready||s.metadata?.fromCache)return;ready=true;setTimeout(()=>off?.(),0);if(s.exists){merge(s.data());try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(!L&&document.activeElement?.tagName!=='INPUT')render()}if(dirty)push()},()=>{})}).catch(()=>{});
 setTimeout(dawn,1500);
-function load3(){if(!S.gfx||G3)return;const add=u=>new Promise((y,n)=>{const e=document.createElement('script');e.src=u;e.onload=y;e.onerror=n;document.body.append(e)});add('three-lib.js').then(()=>add('vfx.js')).then(()=>add('world.js')).then(()=>{G3=W3;G3.low=q=>{S.gfx=q;save();if(!q)fly('Máy hơi yếu, đã chuyển sang hình phẳng','b')};G3.quality=S.gfx;sync()}).catch(()=>{})}
+/* bản cũ từng tự tắt 3D nhầm khi cửa sổ chạy nền: bật lại một lần, trừ khi người dùng tự chọn */
+if(S.gv<9){S.gv=9;if(!S.gfxu)S.gfx=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function load3(){if(!S.gfx||G3)return;const add=u=>new Promise((y,n)=>{const e=document.createElement('script');e.src=u;e.onload=y;e.onerror=n;document.body.append(e)});add('three-lib.js').then(()=>add('vfx.js')).then(()=>add('world.js')).then(()=>{G3=W3;G3.low=q=>{if(q&&!S.gfxu){S.gfx=q;save()}if(!q)fly('Máy đang bận, tạm dùng hình phẳng','b')};G3.quality=S.gfx;sync()}).catch(()=>{})}
 requestAnimationFrame(()=>setTimeout(load3,60));
 }
