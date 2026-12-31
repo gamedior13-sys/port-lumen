@@ -5,6 +5,7 @@ App học nói tiếng Anh cho người Việt, chơi như game phiêu lưu. HTM
 - `data.js`: truyện, mẫu câu, giao diện, trùm
 - `items.js`: chỉ số, kỹ năng, bộ trang bị, thành tựu, phần thưởng
 - `world.js`: thế giới 3D, nhân vật, vật phẩm, trùm, rương (dựng hoàn toàn bằng code)
+- `vfx.js`: hệ hạt theo mô hình Unity Shuriken (Main, Emission, Shape, Over Lifetime, Noise, Collision, Sub Emitters, Trails), tự viết, cùng thư viện hiệu ứng `FX`
 - `fx.js`: hạt bay, pháo hoa, thẻ ánh kim
 - `items.webp`, `themes.webp`: ảnh thẻ chụp từ chính mô hình trong `world.js`
 - `app.js`: toàn bộ xử lý
