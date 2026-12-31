@@ -1,6 +1,6 @@
 // Mỗi bản phát hành là một bộ nhớ đệm riêng: tải đủ mọi file rồi mới đổi, không bao giờ lẫn bản cũ với bản mới.
 // Khi sửa app, tăng số trong V.
-const V=12,C='port-lumen-'+V,FONTS='port-lumen-fonts',F=['./','index.html','app.js','data.js','boot.js','fx.js','confetti.js','items.js','world.js','three-lib.js','items.webp','themes.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png'];
+const V=13,C='port-lumen-'+V,FONTS='port-lumen-fonts',F=['./','index.html','app.js','data.js','boot.js','fx.js','confetti.js','items.js','world.js','three-lib.js','items.webp','themes.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('port-lumen')&&x!==C&&x!==FONTS).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
